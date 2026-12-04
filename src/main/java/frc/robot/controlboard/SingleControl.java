@@ -43,4 +43,6 @@ public class SingleControl implements ControlBoard {
     public Trigger shoot() {
         return this.rightBumper;
     }
+    
+    
 }
