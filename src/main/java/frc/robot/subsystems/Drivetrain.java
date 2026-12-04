@@ -29,8 +29,15 @@ public class Drivetrain extends SubsystemBase {
         this.rightBack = new CANSparkMax(Constants.DRIVE_RIGHT_BACK_ID, MotorType.kBrushless);
         CANSparkMax[] motors = new CANSparkMax[]{this.leftFront, this.leftBack, this.rightFront, this.rightBack};
 
-        for (CANSparkMax motor : motors) {
-            initMotor(motor);
+        // for (CANSparkMax motor : motors) {
+        //     initMotor(motor);
+        // }
+        for(int i  = 0; i <= 3; i++){
+            if(i == 1 || i == 3){
+                initMotor(motors[i], true);
+            } else {
+                initMotor(motors[i], false);
+            }
         }
 
         this.leftFront.setInverted(true);
@@ -44,11 +51,12 @@ public class Drivetrain extends SubsystemBase {
         // this.leftFrontEncoder.getPosition(), this.rightFrontEncoder.getPositiobn());
     }
 
-    private void initMotor(CANSparkMax motor) {
+    private void initMotor(CANSparkMax motor, boolean invert) {
         motor.restoreFactoryDefaults();
         motor.setOpenLoopRampRate(Constants.RAMP_RATE);
         motor.setIdleMode(IdleMode.kBrake);
         motor.setSmartCurrentLimit(40);
+        if(invert) motor.setInverted(true);
     }
 
     private void setFollowers() {
