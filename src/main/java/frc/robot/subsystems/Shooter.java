@@ -1,5 +1,8 @@
 package frc.robot.subsystems;
 
+import com.revrobotics.CANSparkMax;
+import com.revrobotics.CANSparkLowLevel.MotorType;
+
 import edu.wpi.first.wpilibj.PowerDistribution;
 import edu.wpi.first.wpilibj.motorcontrol.Spark;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -8,14 +11,14 @@ import frc.robot.Constants;
 
 public class Shooter extends SubsystemBase {
     private PowerDistribution pdp;
-    private Spark motor = new Spark(Constants.SHOOTER_LEFT_ID);
-    private Spark follower = new Spark(Constants.SHOOTER_RIGHT_ID);
+    private CANSparkMax motor = new CANSparkMax(Constants.SHOOTER_LEFT_ID, MotorType.kBrushless);
+    private CANSparkMax follower = new CANSparkMax(Constants.SHOOTER_RIGHT_ID, MotorType.kBrushless);
     private double speed;
 
     public Shooter(PowerDistribution pdp) {
         this.pdp = pdp;
         this.motor.setInverted(false);
-        this.motor.addFollower(follower);
+        follower.follow(motor);
     }
 
     public void setSpeed(double speed) {
