@@ -28,7 +28,7 @@ public class DefaultDriveCommand extends Command {
         double backward = this.control.backward() * 0.6;
         double rotate = -this.control.rotate() * 0.6; 
         double speed = forward >= backward ? -forward : backward;
-        speed = Math.signum(speed) * Math.pow(speed, power);
+        speed = -Math.signum(speed) * Math.pow(speed, power);
 
         drivetrain.setCurvatureDrive(speed, rotate, true);
     }

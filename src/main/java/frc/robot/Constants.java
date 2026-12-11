@@ -22,8 +22,8 @@ public class Constants {
     public static final double SHOOTER_SPEED = 1; // 0.8
 
     // INTAKE
-    public static final int INTAKE_FRONT_ID = 2;
-    public static final int INTAKE_BACK_ID = 3;
-    public static final int INTAKE_EXTRA_ID = 4; // figure out what this is
+    public static final int INTAKE_FRONT_ID = 7;
+    public static final int INTAKE_BACK_ID = 8;
+    public static final int INTAKE_EXTRA_ID = 9; // figure out what this is
     public static final double INTAKE_SPEED = 0.5;
 }
