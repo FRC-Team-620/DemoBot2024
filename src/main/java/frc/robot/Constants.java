@@ -17,8 +17,8 @@ public class Constants {
     public static final double RAMP_RATE = 0.2;
 
     // SHOOTER
-    public static final int SHOOTER_LEFT_ID = 0;
-    public static final int SHOOTER_RIGHT_ID = 1;
+    public static final int SHOOTER_LEFT_ID = 10;
+    public static final int SHOOTER_RIGHT_ID = 11;
     public static final double SHOOTER_SPEED = 1; // 0.8
 
     // INTAKE
